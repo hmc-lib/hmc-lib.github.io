@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>launch - hmc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+ <a class="logo" href="index.html"><img src="logo.png" width="280" height="89" alt="hmc"></a>
+ <p class="tag">hmc - the hardcore let's keep it tiny Wayland experience</p>
+</div>
+<main>
+<section>
+<h1>launch</h1>
+<pre><code>hmc-launch [-n] [-t tty] [--] server [args...]</code></pre>
+<p><code>hmc-launch</code> is installed setuid root. It sets up the TTY, starts <code>server</code> with its real uid and gid restored, then serves device requests until the server exits. The server never runs as root.</p>
+<h2 id="options">Options</h2>
+<table>
+ <thead><tr><th>Option</th><th>Does</th></tr></thead>
+ <tbody>
+  <tr><td><code>-t tty</code></td><td>run on this TTY, like <code>/dev/tty2</code></td></tr>
+  <tr><td><code>-n</code></td><td>don't switch to the VT if it isn't the active one</td></tr>
+  <tr><td><code>--</code></td><td>end of options, use when the server takes its own</td></tr>
+ </tbody>
+</table>
+<p>Without <code>-t</code> it uses the VT in <code>XDG_VTNR</code>. If that is unset, or <code>DISPLAY</code> or <code>WAYLAND_DISPLAY</code> is set, it asks <code>/dev/tty0</code> for a free VT.</p>
+<h2 id="devices">Devices</h2>
+<p>The server asks for devices by path. <code>hmc-launch</code> opens them as root and passes the fd back. Only DRM and input devices are allowed, and only the flags <code>O_ACCMODE</code>, <code>O_NONBLOCK</code> and <code>O_CLOEXEC</code>. Input devices can only be opened while the session is active. At most 16 DRM and 128 input fds.</p>
+<h2 id="vt">VT switching</h2>
+<p>The TTY is put in <code>VT_PROCESS</code> mode and the kernel signals <code>hmc-launch</code> with <code>SIGUSR1</code> and <code>SIGUSR2</code> on switches. Switching away drops DRM master and revokes every input fd with <code>EVIOCREVOKE</code>, then tells the server to <code>deactivate</code>. Switching back restores both and sends <code>activate</code>. hmc binds <code>XF86Switch_VT_1</code> to <code>_12</code> itself, so ctrl+alt+F<i>n</i> works without any code in your compositor.</p>
+<p>Because <code>hmc-launch</code> uses <code>SIGUSR1</code> and <code>SIGUSR2</code> itself, send wallpaper and screenshot signals to the server process, not to <code>hmc-launch</code>. <code>pkill -USR1 -x yourwm</code> does the right thing.</p>
+<h2 id="exit">Exit</h2>
+<p>When the server exits <code>hmc-launch</code> restores the TTY and keyboard mode, closes every device, switches back to the VT you started on and sends <code>SIGTERM</code> to its process group, so clients started by the server go with it.</p>
+</section>
+</main>
+</body>
+</html>

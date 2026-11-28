@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>why - hmc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+ <a class="logo" href="index.html"><img src="logo.png" width="280" height="89" alt="hmc"></a>
+ <p class="tag">hmc - the hardcore let's keep it tiny Wayland experience</p>
+</div>
+<main>
+<section>
+<h1>Why hmc</h1>
+<p>hmc does the Wayland server work: DRM output, input, keymaps, buffers and the client protocols. Your compositor gets screens and windows through a few callbacks and decides where everything goes. hmc never moves or tiles a window on its own.</p>
+<ul>
+ <li>about 12,000 lines of C, a plain Makefile, no meson or cmake</li>
+ <li><code>hmc.h</code> is the whole API</li>
+ <li>runs on simpledrm, so VMs and machines without a GPU driver work</li>
+ <li>waybar works through wlr-layer-shell</li>
+ <li>wallpaper and screenshots without swaybg or grim</li>
+ <li>Linux and NetBSD</li>
+</ul>
+<h2 id="swc">hmc vs swc</h2>
+<p>hmc is swc with layer-shell, fullscreen above bars, simpledrm, a software cursor, and the wallpaper and screenshot signals. The API is otherwise the same, renamed from <code>swc_</code> to <code>hmc_</code>.</p>
+<h2 id="neuswc">hmc vs neuswc</h2>
+<p>neuswc is another swc fork that adds more protocols. hmc adds one only when something real needs it. Need a protocol hmc lacks, use neuswc. Need simpledrm, use hmc.</p>
+<h2 id="wlroots">hmc vs wlroots</h2>
+<p>wlroots has almost every protocol, so grim, wlsunset and lockers work, but it is far bigger and builds with meson. hmc is small enough to read in full.</p>
+</section>
+</main>
+</body>
+</html>

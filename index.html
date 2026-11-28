@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hmc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+ <a class="logo" href="index.html"><img src="logo.png" width="280" height="89" alt="hmc"></a>
+ <p class="tag">hmc - the hardcore let's keep it tiny Wayland experience</p>
+</div>
+<main>
+<section>
+<h1>hmc</h1>
+<p>hmc is a small Wayland compositor library, forked from <a href="https://github.com/michaelforney/swc">swc</a>. You write the window manager, hmc does the rest.</p>
+<p>On top of swc it has wlr-layer-shell, runs on simpledrm, draws a software cursor when there is no cursor plane, and loads a wallpaper on <code>SIGUSR1</code> and takes a screenshot on <code>SIGUSR2</code>.</p>
+<p>Bugs go to the <a href="https://github.com/hmc-lib/hmc/issues">issue tracker</a>. Read the <a href="faq.html">FAQ</a> and <code>hmc.h</code> first. Changes are in <a href="news.html">news</a>.</p>
+<h2 id="pages">Pages</h2>
+<ul>
+ <li><a href="why.html">why</a>: what hmc is for, hmc vs swc, neuswc and wlroots.</li>
+ <li><a href="install.html">install</a>: requirements, wld, hmc.</li>
+ <li><a href="launch.html">launch</a>: <code>hmc-launch</code>, devices, VT switching.</li>
+ <li><a href="layer-shell.html">layer-shell</a>: bars, layers, exclusive zones.</li>
+ <li><a href="api.html">api</a>: what is in <code>hmc.h</code>.</li>
+ <li><a href="faq.html">faq</a>: common questions.</li>
+ <li><a href="news.html">news</a>: changes.</li>
+</ul>
+<h2 id="development">Development</h2>
+<pre><code>git clone https://github.com/hmc-lib/hmc</code></pre>
+</section>
+</main>
+</body>
+</html>

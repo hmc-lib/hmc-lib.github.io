@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>install - hmc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+ <a class="logo" href="index.html"><img src="logo.png" width="280" height="89" alt="hmc"></a>
+ <p class="tag">hmc - the hardcore let's keep it tiny Wayland experience</p>
+</div>
+<main>
+<section>
+<h1>install</h1>
+<h2 id="requirements">Requirements</h2>
+<ul>
+ <li>wayland, wayland-protocols</li>
+ <li>libdrm, pixman, libxkbcommon</li>
+ <li><a href="https://github.com/michaelforney/wld">wld</a></li>
+ <li>libinput and libudev on Linux</li>
+ <li>libxcb and xcb-util-wm for XWayland</li>
+</ul>
+<p>Linux 3.12 or newer, or NetBSD 9.0 or newer.</p>
+<h2 id="wld">wld</h2>
+<p>Most distros don't package it.</p>
+<pre><code>git clone https://github.com/michaelforney/wld
+cd wld
+make PREFIX=/usr
+sudo make PREFIX=/usr install</code></pre>
+<h2 id="hmc">hmc</h2>
+<pre><code>git clone https://github.com/hmc-lib/hmc
+cd hmc
+make PREFIX=/usr
+sudo make PREFIX=/usr install</code></pre>
+<p><code>make ENABLE_XWAYLAND=0</code> builds without XWayland. <code>hmc-launch</code> has to stay setuid root.</p>
+<p>Start your compositor from a TTY with <code>hmc-launch -- yourwm</code>, see <a href="launch.html">launch</a>.</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>faq - hmc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+ <a class="logo" href="index.html"><img src="logo.png" width="280" height="89" alt="hmc"></a>
+ <p class="tag">hmc - the hardcore let's keep it tiny Wayland experience</p>
+</div>
+<main>
+<section>
+<h1>faq</h1>
+<h2>What does hmc stand for?</h2><p>Hyper minimal compositor.</p>
+<h2>Is it a window manager?</h2><p>No, a library. Your compositor is the window manager.</p>
+<h2>Why not wlroots?</h2><p>Read wlroots, then read hmc.</p>
+<h2>Does waybar work?</h2><p>Yes. See <a href="layer-shell.html">layer-shell</a>.</p>
+<h2>How do I set a wallpaper?</h2><p>Write a PPM to <code>$XDG_RUNTIME_DIR/wall.ppm</code>, or point <code>$WALL</code> at one, and send your compositor <code>SIGUSR1</code>.</p>
+<h2>How do I take a screenshot?</h2><p>Send <code>SIGUSR2</code> and read <code>$XDG_RUNTIME_DIR/snap.ppm</code>. grim doesn't work, there is no screencopy.</p>
+<h2>I sent SIGUSR1 and nothing happened.</h2><p>You signalled <code>hmc-launch</code>, which uses both signals for VT switching. Use <code>pkill -USR1 -x yourwm</code>.</p>
+<h2>Do I need a GPU driver?</h2><p>No, it runs on simpledrm.</p>
+<h2>Can it run inside another compositor?</h2><p>No. Use another VT or a VM.</p>
+</section>
+</main>
+</body>
+</html>

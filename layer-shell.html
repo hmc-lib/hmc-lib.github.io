@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layer-shell - hmc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+ <a class="logo" href="index.html"><img src="logo.png" width="280" height="89" alt="hmc"></a>
+ <p class="tag">hmc - the hardcore let's keep it tiny Wayland experience</p>
+</div>
+<main>
+<section>
+<h1>layer-shell</h1>
+<p>hmc has <code>zwlr_layer_shell_v1</code> version 4, so waybar works. waybar wants a D-Bus session bus; start your compositor under <code>dbus-run-session</code> if you have none.</p>
+<h2 id="layers">Layers</h2>
+<p><code>background</code> and <code>bottom</code> go under windows, <code>top</code> goes over windows but under fullscreen, <code>overlay</code> goes over everything.</p>
+<h2 id="zones">Exclusive zones</h2>
+<p>A surface anchored to one edge with a positive exclusive zone takes that space off the screen's <code>usable_geometry</code>. Your <code>usable_geometry_changed</code> handler is called and you re-arrange.</p>
+<h2 id="keyboard">Keyboard</h2>
+<p>A surface with <code>exclusive</code> keyboard interactivity gets focus when it maps.</p>
+</section>
+</main>
+</body>
+</html>

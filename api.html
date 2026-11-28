@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>api - hmc</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top">
+ <a class="logo" href="index.html"><img src="logo.png" width="280" height="89" alt="hmc"></a>
+ <p class="tag">hmc - the hardcore let's keep it tiny Wayland experience</p>
+</div>
+<main>
+<section>
+<h1>api</h1>
+<p>Everything is in <code>hmc.h</code>.</p>
+<pre><code>#include &lt;hmc.h&gt;
+cc -o wm wm.c $(pkg-config --cflags --libs hmc)</code></pre>
+<p>hmc owns every <code>hmc_screen</code> and <code>hmc_window</code>. They stay valid until their <code>destroy</code> handler returns. Set handlers with <code>hmc_screen_set_handler</code> and <code>hmc_window_set_handler</code>; unused callbacks can be <code>NULL</code>.</p>
+<h2 id="manager">Manager</h2>
+<p><code>hmc_initialize</code> takes your <code>hmc_manager</code>, whose <code>new_screen</code> and <code>new_window</code> are called as things appear. <code>hmc_finalize</code> tears it down.</p>
+<h2 id="windows">Windows</h2>
+<p><code>show</code>, <code>hide</code>, <code>focus</code>, <code>close</code>, <code>set_stacked</code>, <code>set_tiled</code>, <code>set_fullscreen</code>, <code>set_geometry</code>, <code>set_border</code>, <code>begin_move</code> and <code>begin_resize</code>, all prefixed <code>hmc_window_</code>. <code>hmc_pointer_position</code> gives the pointer.</p>
+<h2 id="bindings">Bindings</h2>
+<p><code>hmc_add_binding</code> binds a key or button with modifiers to a handler.</p>
+</section>
+</main>
+</body>
+</html>
